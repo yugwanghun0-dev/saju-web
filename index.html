@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>사주 풀이 · 四柱命理 만세력 — 생년월일시로 보는 나의 사주</title>
+  <meta name="description" content="생년월일시로 한국천문연구원 절기 기준 만세력을 계산해 사주 원국(4주 8자), 오행 분석, 십성·12운성, 2027 정미년 신년운세와 오늘의 운세까지 풀어드리는 무료 사주 풀이.">
+  <meta name="theme-color" content="#0a0c1b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="사주 풀이 · 四柱命理 만세력">
+  <meta property="og:description" content="입춘·24절기 기준으로 정확하게 계산한 내 사주와 2027 정미년 운세, 오늘의 운세를 확인해 보세요.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23121530' stroke='%23d9b462' stroke-width='2.5'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23d9b462' font-family='serif'%3E%E5%9B%9B%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="ring ring--a" aria-hidden="true"></div>
+  <div class="ring ring--b" aria-hidden="true"></div>
+  <div class="ring ring--c" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="site-header__mark" aria-hidden="true">四柱</div>
+      <p class="eyebrow">Saju · Four Pillars of Destiny</p>
+      <h1>사주 풀이</h1>
+      <p class="site-header__lead">입춘과 24절기, 한국천문연구원 음양력으로 정확하게 계산한 사주 원국과 오늘의 흐름을 풀어드립니다.</p>
+      <div class="site-header__chips">
+        <span class="chip-ghost"><b>절기</b>입춘 기준 년주</span>
+        <span class="chip-ghost"><b>음양력</b>1900~2050</span>
+        <span class="chip-ghost"><b>무료</b>가입 없음</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- =====================================================================
+         입력 폼
+         ===================================================================== -->
+    <section class="card form-card" aria-labelledby="form-title">
+      <div class="card__head">
+        <h2 class="card__title" id="form-title">생년월일시 입력 <small>BIRTH INFO</small></h2>
+        <p class="card__sub">양력·음력 모두 지원 · 태어난 시간을 몰라도 풀이할 수 있어요</p>
+      </div>
+
+      <form id="saju-form" novalidate autocomplete="off">
+        <div class="form-grid">
+          <div class="row-2">
+            <div class="field">
+              <label for="name">이름 <span class="field__opt">선택</span></label>
+              <input class="input" type="text" id="name" name="name" placeholder="예: 홍길동" maxlength="20" autocomplete="off" inputmode="text">
+            </div>
+            <div class="field">
+              <span class="field__label" id="gender-label">성별 <span class="field__opt">선택</span></span>
+              <div class="seg seg--full" role="radiogroup" aria-labelledby="gender-label">
+                <label><input type="radio" name="gender" value="M"><span>남성</span></label>
+                <label><input type="radio" name="gender" value="F"><span>여성</span></label>
+                <label><input type="radio" name="gender" value="" checked><span>선택 안 함</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label" id="cal-label">생년월일</span>
+            <div class="cal-head">
+              <div class="seg" role="radiogroup" aria-labelledby="cal-label">
+                <label><input type="radio" name="calendar" value="solar" checked><span>양력</span></label>
+                <label><input type="radio" name="calendar" value="lunar"><span>음력</span></label>
+              </div>
+              <label class="check" for="leap" id="leap-label">
+                <input type="checkbox" id="leap" name="leap" disabled>
+                <span class="check__box" aria-hidden="true"></span>
+                <span>음력 윤달 <small id="leap-hint">음력을 선택하면 윤달 여부를 고를 수 있어요</small></span>
+              </label>
+            </div>
+            <div class="date-row">
+              <select class="input" id="birth-year" name="year" aria-label="태어난 해"></select>
+              <select class="input" id="birth-month" name="month" aria-label="태어난 달"></select>
+              <select class="input" id="birth-day" name="day" aria-label="태어난 날"></select>
+            </div>
+            <p class="hint" id="date-hint"></p>
+          </div>
+
+          <div class="field">
+            <span class="field__label" id="time-label">태어난 시간</span>
+            <div class="seg seg--full" role="radiogroup" aria-labelledby="time-label">
+              <label><input type="radio" name="timeMode" value="time" checked><span>시·분 입력</span></label>
+              <label><input type="radio" name="timeMode" value="branch"><span>12지시 선택</span></label>
+              <label><input type="radio" name="timeMode" value="unknown"><span>시간 모름</span></label>
+            </div>
+            <div class="time-row" id="time-exact">
+              <select class="input" id="birth-hour" aria-label="태어난 시 (0~23시)"></select>
+              <select class="input" id="birth-minute" aria-label="태어난 분 (0~59분)"></select>
+            </div>
+            <select class="input" id="birth-branch" aria-label="태어난 시간대 (12지시)" hidden></select>
+            <p class="hint" id="time-hint">한국 표준시 기준으로 입력해 주세요. 시간을 모르면 ‘시간 모름’을 선택하세요.</p>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="tz">진태양시(출생지 경도) 보정 <span class="field__opt">선택</span></label>
+              <select class="input" id="tz" name="tz">
+                <option value="0">보정 안 함 · 한국 표준시 그대로 (기본)</option>
+                <option value="-30">서울·인천 (동경 127.5°) · −30분</option>
+                <option value="-24">부산·울산 (동경 129°) · −24분</option>
+                <option value="-26">대구 (동경 128.6°) · −26분</option>
+                <option value="-32">광주 (동경 126.9°) · −32분</option>
+                <option value="-34">제주 (동경 126.5°) · −34분</option>
+              </select>
+              <p class="hint">한국 표준시는 동경 135° 기준이라, 실제 태어난 곳의 경도에 따라 시주가 달라질 수 있어요. 모르면 ‘보정 안 함’으로 두세요.</p>
+            </div>
+            <div class="field">
+              <span class="field__label">자시(23시~00시) 일주 기준 <span class="field__opt">선택</span></span>
+              <label class="check" for="night-zi">
+                <input type="checkbox" id="night-zi" name="nightZi">
+                <span class="check__box" aria-hidden="true"></span>
+                <span>야자시설 적용 <small>기본은 조자시설(자정 0시에 일주가 바뀜)입니다. 23시~23:59에 태어났다면 이 옵션으로 다음 날 일주를 적용할 수 있어요.</small></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-foot">
+          <button type="submit" class="btn btn--primary" id="submit-btn">사주 풀이 보기</button>
+          <p class="form-note">입력한 정보는 서버로 전송되지 않고 브라우저에서만 계산됩니다. 절기 입기 시각은 한국천문연구원(KASI) 자료를 사용합니다.</p>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- =====================================================================
+         AD_SLOT_TOP : 결과 위 광고·제휴 배너 자리
+         ---------------------------------------------------------------------
+         아래 .ad-slot 블록 안의 주석을 풀고 원하는 코드를 붙여넣으면 됩니다.
+
+         [예시 1 · Google AdSense]
+         <ins class="adsbygoogle"
+              style="display:block"
+              data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+              data-ad-slot="0000000000"
+              data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+
+         [예시 2 · 쿠팡파트너스 배너]
+         <a href="https://link.coupang.com/a/XXXXXXXX" target="_blank" rel="noopener sponsored">
+           <img src="배너이미지주소" alt="쿠팡 파트너스 추천 상품" width="728" height="90">
+         </a>
+
+         [예시 3 · 크몽(kmong) 전문가 상품 배너]
+         <a href="https://kmong.com/gig/XXXXXX" target="_blank" rel="noopener">
+           <img src="크몽배너이미지주소" alt="크몽 추천 서비스">
+         </a>
+         ===================================================================== -->
+    <!-- AD_SLOT_TOP -->
+    <section class="ad-slot" id="ad-slot-top" aria-label="광고 영역">
+      <span class="ad-slot__label">AD · 추천</span>
+      <!-- AD_SLOT_TOP : 광고/제휴 코드를 여기에 붙여넣으세요 (index.html 상단 주석 참고) -->
+      <p class="ad-slot__placeholder">광고 · 제휴 배너가 들어갈 자리입니다</p>
+    </section>
+
+    <!-- =====================================================================
+         결과 (app.js 가 렌더링)
+         ===================================================================== -->
+    <section id="result" class="result" aria-live="polite" hidden></section>
+
+    <!-- =====================================================================
+         AD_SLOT_BOTTOM : 결과 아래 광고·제휴 배너 자리
+         ===================================================================== -->
+    <!-- AD_SLOT_BOTTOM -->
+    <section class="ad-slot ad-slot--banner" id="ad-slot-bottom" aria-label="광고 영역">
+      <span class="ad-slot__label">AD · 추천</span>
+      <!-- AD_SLOT_BOTTOM : 광고/제휴 코드를 여기에 붙여넣으세요 -->
+      <p class="ad-slot__placeholder">광고 · 제휴 배너가 들어갈 자리입니다</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>사주 풀이 · 四柱命理</strong> — 전통 명리학의 상징 해석을 바탕으로 한 참고·오락용 콘텐츠입니다.</p>
+      <p>의료·법률·투자 등 중요한 결정의 근거로 삼지 마세요. 절기 입기 시각: 한국천문연구원(KASI) 「24기 입기 시각」 · 음양력: 한국천문연구원 음양력 데이터(1900~2050).</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/lunar-data.js"></script>
+  <script src="js/saju.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
